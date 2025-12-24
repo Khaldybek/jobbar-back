@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: jobbar-mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: jobbar
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - jobbar-network
+
+  app:
+    build: .
+    container_name: jobbar-app
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/jobbar
+      JWT_SECRET: your-secret-key-change-in-production
+      JWT_EXPIRES_IN: 7d
+      PORT: 3000
+      NODE_ENV: production
+    depends_on:
+      - mongodb
+    volumes:
+      - ./uploads:/app/uploads
+    networks:
+      - jobbar-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  jobbar-network:
+    driver: bridge
+

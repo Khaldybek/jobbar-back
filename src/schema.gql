@@ -1,0 +1,215 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Application {
+  _id: ID!
+  appliedAt: DateTime!
+  coverLetter: String!
+  createdAt: DateTime!
+  employerId: ID!
+  isDeleted: Boolean!
+  jobseekerId: ID!
+  resumeId: ID!
+  status: String!
+  updatedAt: DateTime!
+  vacancyId: ID!
+}
+
+type AuthResponse {
+  access_token: String!
+  user: User!
+}
+
+type Chat {
+  _id: ID!
+  applicationId: ID!
+  createdAt: DateTime!
+  employerId: ID!
+  isDeleted: Boolean!
+  jobseekerId: ID!
+  updatedAt: DateTime!
+}
+
+input CreateApplicationDto {
+  coverLetter: String!
+  resumeId: String!
+  vacancyId: String!
+}
+
+input CreateMessageDto {
+  applicationId: ID!
+  text: String!
+}
+
+input CreateResumeDto {
+  education: String!
+  experience: Int!
+  isActive: Boolean = true
+  location: String!
+  salary: Int!
+  skills: [String!]!
+  title: String!
+}
+
+input CreateUserDto {
+  avatar: String
+  email: String!
+  fullName: String!
+  password: String!
+  phone: String!
+  role: String!
+}
+
+input CreateVacancyDto {
+  description: String!
+  employmentType: String!
+  experience: String!
+  location: String!
+  salary: SalaryRangeInput!
+  skills: [String!]!
+  title: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input FileUploadInput {
+  base64: String!
+  filename: String!
+  mimetype: String!
+}
+
+input LoginDto {
+  email: String!
+  password: String!
+}
+
+type Message {
+  _id: ID!
+  chatId: ID!
+  createdAt: DateTime!
+  isDeleted: Boolean!
+  isRead: Boolean!
+  senderId: ID!
+  text: String!
+  updatedAt: DateTime!
+}
+
+type Mutation {
+  createApplication(input: CreateApplicationDto!): Application!
+  createResume(input: CreateResumeDto!): Resume!
+  createVacancy(input: CreateVacancyDto!): Vacancy!
+  deleteApplication(id: ID!): Application!
+  deleteMessage(id: ID!): Message!
+  deleteResume(id: ID!): Resume!
+  deleteVacancy(id: ID!): Vacancy!
+  login(input: LoginDto!): AuthResponse!
+  markMessagesAsRead(applicationId: ID!): Boolean!
+  register(input: CreateUserDto!): AuthResponse!
+  sendMessage(input: CreateMessageDto!): Message!
+  updateApplication(id: ID!, input: UpdateApplicationDto!): Application!
+  updateResume(id: ID!, input: CreateResumeDto!): Resume!
+  updateVacancy(id: ID!, input: CreateVacancyDto!): Vacancy!
+  uploadAvatar(file: FileUploadInput!): String!
+  uploadDocument(file: FileUploadInput!): String!
+}
+
+type Query {
+  application(id: ID!): Application!
+  applications: [Application!]!
+  getChat(applicationId: ID!): Chat
+  getMessages(applicationId: ID!): [Message!]!
+  me: User!
+  myChats: [Chat!]!
+  myResumes: [Resume!]!
+  myVacancies: [Vacancy!]!
+  resume(id: ID!): Resume!
+  resumes: [Resume!]!
+  statistics: Statistics!
+  user(id: ID!): User!
+  users: [User!]!
+  vacancies: [Vacancy!]!
+  vacancy(id: ID!): Vacancy!
+}
+
+type Resume {
+  _id: ID!
+  createdAt: DateTime!
+  education: String!
+  experience: Int!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  location: String!
+  salary: Int!
+  skills: [String!]!
+  title: String!
+  updatedAt: DateTime!
+  userId: ID!
+  views: Int!
+}
+
+type SalaryRange {
+  from: Int!
+  to: Int!
+}
+
+input SalaryRangeInput {
+  from: Int!
+  to: Int!
+}
+
+type Statistics {
+  acceptedApplications: Int!
+  activeResumes: Int!
+  activeVacancies: Int!
+  pendingApplications: Int!
+  totalApplications: Int!
+  totalEmployers: Int!
+  totalJobseekers: Int!
+  totalResumes: Int!
+  totalUsers: Int!
+  totalVacancies: Int!
+}
+
+type Subscription {
+  applicationCreated: Application!
+  applicationStatusChanged: Application!
+  messageCreated(applicationId: ID!): Message!
+}
+
+input UpdateApplicationDto {
+  status: String
+}
+
+type User {
+  _id: ID!
+  avatar: String
+  createdAt: DateTime!
+  email: String!
+  fullName: String!
+  isDeleted: Boolean!
+  isVerified: Boolean!
+  phone: String!
+  role: String!
+  updatedAt: DateTime!
+}
+
+type Vacancy {
+  _id: ID!
+  createdAt: DateTime!
+  description: String!
+  employerId: ID!
+  employmentType: String!
+  experience: String!
+  isActive: Boolean!
+  isDeleted: Boolean!
+  location: String!
+  salary: SalaryRange!
+  skills: [String!]!
+  title: String!
+  updatedAt: DateTime!
+  views: Int!
+}
